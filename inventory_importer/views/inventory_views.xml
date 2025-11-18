@@ -1,0 +1,60 @@
+<odoo>
+    <record id="view_inventory_tree" model="ir.ui.view">
+        <field name="name">inventory.imported.tree</field>
+        <field name="model">inventory.imported</field>
+        <field name="arch" type="xml">
+            <tree string="Imported Inventories">
+                <field name="name"/>
+                <field name="api_token"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_inventory_form" model="ir.ui.view">
+        <field name="name">inventory.imported.form</field>
+        <field name="model">inventory.imported</field>
+        <field name="arch" type="xml">
+            <form string="Imported Inventory">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="api_token"/>
+                        <button name="import_from_api" type="object" string="Import from API" class="btn-primary"/>
+                    </group>
+                    <notebook>
+                        <page string="Numeric Fields">
+                            <field name="field_ids" domain="[('type','=','NUMERIC')]">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="title"/>
+                                    <field name="min_value"/>
+                                    <field name="max_value"/>
+                                    <field name="average"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Text Fields">
+                            <field name="field_ids" domain="[('type','=','TEXT')]">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="title"/>
+                                    <field name="top_values_pretty"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventory_action" model="ir.actions.act_window">
+        <field name="name">Imported Inventories</field>
+        <field name="res_model">inventory.imported</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_inventory_tree"/>
+    </record>
+
+    <menuitem id="inventory_menu_root" name="Inventory Importer"/>
+    <menuitem id="inventory_menu_imported" name="Imported Inventories"
+              parent="inventory_menu_root"
+              action="inventory_action"/>
+</odoo>

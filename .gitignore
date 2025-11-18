@@ -1,0 +1,58 @@
+# Python bytecode и временные файлы
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.so
+*.log
+
+# Виртуальное окружение
+venv/
+.env/
+*.env
+
+# Odoo build artifacts
+*.zip
+*.tar.gz
+*.pot
+*.mo
+*.po
+
+# Odoo runtime data
+/tmp/
+*.db
+*.sqlite
+*.bak
+*.swp
+*.swo
+filestore/
+
+# IDE/editor файлы
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+*.sock
+*.pid.lock
+*.pidfile
+*.pid.*
+*.db.*
+*.log.*
+*.cache
+*.coverage
+*.tox
+*.dockerignore
+
+# Node/npm (если используешь frontend)
+node_modules/
+*.lock
+package-lock.json
+yarn.lock
